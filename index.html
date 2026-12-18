@@ -28,7 +28,8 @@
     msg.textContent = 'index.html의 APP_URL에 웹앱 주소를 넣어 주세요.';
   } else {
     const f = document.createElement('iframe');
-    f.src = APP_URL;
+    // 바로가기 '지출 입력'으로 열렸으면 입력창이 열린 상태로 시작
+    f.src = APP_URL + (new URLSearchParams(location.search).get('add') === '1' ? '?add=1' : '');
     f.allow = 'clipboard-write';
     f.onload = () => { msg.style.display = 'none'; };
     document.body.appendChild(f);
